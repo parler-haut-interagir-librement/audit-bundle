@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cb5c562817445224d2f4ad2bf883d557fe43421cff766a847b834a0e356fc3d1 -->
+<!-- phil-dev source-sha256=eb86a8c2786cba965623892ce8d9eef7909a2eb17cd52f30ae3ba16fd7921cd8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,23 @@ Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fic
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-11
 
-La prochaine version est la 0.1.3-alpha.
+### Ajouté
+
+- Des sources automatiques, chacune derrière sa clé sous `phil_audit.sources` et éteinte par défaut : les changements
+  des entités Doctrine `Auditable` (champs `#[AuditPersonal]` en engagements salés, leurs sels confiés à un
+  `PersonalValueKeeper` ou jetés ; champs `#[AuditIgnore]` et liste `ignore` laissés de côté), les événements de
+  Security (connexion, échec, déconnexion, changement d'utilisateur), la fin des commandes console avec leur code de
+  sortie, et les messages Messenger envoyés, traités et en échec.
+- `transaction_id: true` : la charge de chaque événement porte l'identifiant aléatoire de la requête, de la commande ou
+  du message de worker auquel il appartient (`TransactionScope`, `TransactionIds`).
+- Demande `ext-sodium` et `symfony/service-contracts`.
+- Le guide de lecture montre les événements récents d'un compte : une requête par acteur, segment et préfixe d'action
+  sur une période, lue avec `each()` et arrêtée tôt, comme `phil/identity-provider-bundle` lit sa page d'activité
+  récente.
+
+## 0.1.3-alpha - 2026-12-08
 
 ### Modifié
 
