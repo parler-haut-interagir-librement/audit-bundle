@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=eb86a8c2786cba965623892ce8d9eef7909a2eb17cd52f30ae3ba16fd7921cd8 -->
+<!-- phil-dev source-sha256=1935121fddaae11a72722ad121bf487b6d39a587114c3d3e0fa51a09699d8965 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-15
+
+### Sécurité
+
+- Le fichier JSON Lines de l'alimentation (`feed.json_lines`) est créé avec un mode à lui, quel que soit l'umask du
+  processus : `feed.json_lines_mode`, `'0600'` par défaut, `'0640'` ou `'0660'` pour un collecteur qui le lit par son
+  groupe. Un fichier trouvé ouvert à plus que ce mode, comme une rotation peut le recréer, ne reçoit rien : le lot
+  échoue et est renvoyé une fois le mode corrigé. Sous un umask de `0022`, le fichier était lisible par tous les
+  comptes locaux, avec les acteurs, les enregistrements, les locataires et les actions qu'il contient (audit P-95).
+  `JsonLinesFactExporter` prend le mode en deuxième argument.
+
+### Ajouté
+
+- La purge (`phil_audit.purge`, `phil:audit:purge`) : les segments dont la dernière ligne est plus vieille qu'une durée
+  de conservation sont retirés en entier une fois qu'une ancre tient leur première ligne et leur tête, la purge
+  consignée d'abord dans un segment de service (`audit.purges`) dans l'encodage propre au bundle (`Purge`, type
+  `purge`) ; les ancres restent, et la vérification retire du contrôle celles des lignes retirées d'après cette
+  consignation. `SegmentPurger` est le port qui supprime, `DbalSegmentPurger` son adaptateur, sur une connexion à lui
+  au besoin.
+- Un panneau **Audit trail** dans le profileur de Symfony, en débogage : les lignes enregistrées pendant la requête,
+  leurs faits et leurs hashes, jamais leur charge (`AuditDataCollector`).
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
 
 ## 0.2.0-alpha - 2026-12-11
 

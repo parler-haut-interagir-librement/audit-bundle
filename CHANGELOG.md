@@ -6,6 +6,31 @@ All notable changes to `phil/audit-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-15
+
+### Security
+
+- The JSON Lines file of the feed (`feed.json_lines`) is created with a mode of its own, whatever the umask of the
+  process: `feed.json_lines_mode`, `'0600'` by default, `'0640'` or `'0660'` for a collector that reads it through its
+  group. A file found open to more than that mode, as a rotation may recreate it, is not written to: the batch fails
+  and is sent again once the mode is fixed. Under a umask of `0022`, the file was readable by every local account,
+  with the actors, records, tenants and actions it holds (audit P-95). `JsonLinesFactExporter` takes the mode as its
+  second argument.
+
+### Added
+
+- The purge (`phil_audit.purge`, `phil:audit:purge`): the segments whose last row is older than a retention are removed
+  whole once an anchor holds their first row and their head, the purge recorded first in a service segment
+  (`audit.purges`) in the bundle's own encoding (`Purge`, kind `purge`); the anchors stay, and verification retires
+  those of the rows removed against that record. `SegmentPurger` is the port that deletes, `DbalSegmentPurger` its
+  adapter, on a connection of its own if need be.
+- An **Audit trail** panel in the Symfony profiler, in debug: the rows recorded during the request, their facts and
+  hashes, never their payload (`AuditDataCollector`).
+
+### Changed
+
+- Accepts `phil/ddd-bundle` 0.4, the minor version its main branch opens, as well as 0.3.
+
 ## 0.2.0-alpha - 2026-12-11
 
 ### Added
