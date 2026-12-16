@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1935121fddaae11a72722ad121bf487b6d39a587114c3d3e0fa51a09699d8965 -->
+<!-- phil-dev source-sha256=2638dc0c5244f3928873b3164911d3b82acee0f8025c137f8b0a53929bb3d083 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-16
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus
+  ancienne.
+
+### Sécurité
+
+- Exige `phil/ddd-bundle` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.3.0-alpha - 2026-12-15
 
