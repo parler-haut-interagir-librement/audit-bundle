@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1e9fb44249d52c9b77e2ed4761763118247397abbe7b95c11184f664c9be9929 -->
+<!-- phil-dev source-sha256=d1c9fb0a0c08d65703b591082fb52ec090b2e53640178e2445382b50a979dfa8 -->
 # Intégrations
 
 La piste lit son contexte par des ports, chacun avec un adaptateur que le bundle enregistre quand le composant qu'il lit
@@ -9,11 +9,12 @@ l'emporte.
 |---|---|---|
 | `Application\Contract\TenantScope` | `TenancyTenantScope`, sur le `TenantContext` de `phil/tenancy-bundle` | `phil/tenancy-bundle` est installé et enregistré |
 | `Application\Contract\ActorResolver` | `SecurityActorResolver`, sur le stockage de jetons du composant Security | le composant Security est installé et SecurityBundle enregistré |
+| `Application\Contract\ImpersonatorResolver` | `SecurityImpersonatorResolver`, sur le même stockage de jetons | les mêmes |
 | `Application\Contract\AuditNotifier` | `MessengerAuditNotifier`, sur un bus de Messenger | `dispatch_bus` nomme un bus |
 | `Domain\Contract\FactExporter` | `JsonLinesFactExporter`, `OtlpLogExporter` sur HttpClient de Symfony | `feed` en nomme un ([dashboards.md](dashboards.md)) |
 
-Les adaptateurs du locataire et de l'acteur sont enregistrés quand leur classe existe, et retirés par la passe de
-compilation `ContextPass` quand le service qu'ils lisent n'est pas dans le conteneur.
+Les adaptateurs du locataire, de l'acteur et de l'emprunteur sont enregistrés quand leur classe existe, et retirés par
+la passe de compilation `ContextPass` quand le service qu'ils lisent n'est pas dans le conteneur.
 
 ## Les changements d'état de Symfony Workflow
 
@@ -67,8 +68,8 @@ final class User implements UserInterface, AuditActor
 
 Un utilisateur qui ne l'implémente pas n'est pas nommé : son identifiant d'utilisateur est souvent une adresse de
 courriel, que la piste ne contient jamais. Le résolveur nomme l'acteur des lignes que le bundle consigne lui-même — une
-transition de workflow, un export de `phil/audit-viewer`; l'application donne l'acteur de ses propres lignes dans leurs
-`Facts`.
+transition de workflow, un export de `phil/audit-viewer-bundle`; l'application donne l'acteur de ses propres lignes dans
+leurs `Facts`.
 
 ## Le locataire de `phil/tenancy-bundle`
 

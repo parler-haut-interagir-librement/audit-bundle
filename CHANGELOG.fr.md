@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2638dc0c5244f3928873b3164911d3b82acee0f8025c137f8b0a53929bb3d083 -->
+<!-- phil-dev source-sha256=d601f8d9452fe3814f28513e268853032a55e41baa49f3f9541ed9c8a65ee00a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,49 @@
 Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `phil:audit:verify --format=json` écrit chaque segment avec son état et ses ruptures, puis le nombre d'alarmes et de
+  ruptures expliquées et si la piste tient ; jamais les faits d'une ligne. Le code de sortie est inchangé.
+- Une extension de Symfony AI Mate, par l'`extra.ai-mate` de `composer.json` : l'outil `phil-audit-verify` donne ce
+  rapport à un agent de code, exécuté par la console de l'application. `symfony/ai-mate` est suggéré, 1.0 bêta ou plus
+  récente. Voir `doc/hash-chain.md`.
+- `AuditQuery::inTransaction()` lit toutes les lignes d'une unité de travail. La transaction reste dans la charge, et
+  le hachage de la ligne ne change pas : MySQL et MariaDB tirent de la charge une colonne virtuelle `transaction_id`,
+  PostgreSQL une colonne stockée, chacune indexée ; SQLite est lu sur la charge elle-même. Une ligne nomme une
+  transaction quand sa charge est un objet JSON dont `transaction_id` est un identifiant de 1 à 64 caractères
+  (`Domain\Chain\Transaction`). Une table créée avant reçoit la colonne à la prochaine différence de schéma ; sur
+  PostgreSQL, l'ajouter réécrit la table.
+- Avec `transaction_id`, un message envoyé à un transport porte l'unité de travail qui l'a envoyé dans un
+  `TransactionStamp`, et le worker qui le traite rouvre cette unité : la requête et ce que ses messages ont fait
+  partagent un même `transaction_id`. Un tampon qui n'est pas un identifiant ouvre une unité à lui.
+- Chaque événement enregistré sous un compte emprunté par le changement d'utilisateur de Symfony porte
+  `impersonator_identifier`, l'identifiant `AuditActor` du compte qui a emprunté, par le nouveau port
+  `ImpersonatorResolver` et son adaptateur `SecurityImpersonatorResolver`, inscrit avec SecurityBundle.
+
+### Modifié
+
+- Exige `phil/ddd` 0.1 et `phil/ddd-bundle` 0.5 : les erreurs, identifiants et événements du domaine du bundle
+  viennent de `Phil\Ddd\…` (`DomainError`, `InvalidValue`…) au lieu de `Phil\DddBundle\Domain\…`, sans alias. Une
+  application qui les attrape sous leurs anciens noms change ses `use`.
+- Les dépendances de développement acceptent `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi
+  que 0.2.
+
+### Sécurité
+
+- Refuse `symfony/http-foundation`, `symfony/http-kernel`, `symfony/security-core`, `symfony/security-http` et
+  `symfony/workflow` avant la 8.2.2 quand ils sont installés : le paquet s'en sert à l'exécution quand l'application les
+  a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé),
+  `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et
+  `CVE-2026-150267` ; `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`,
+  `CVE-2026-149630`, `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ;
+  `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` et `CVE-2026-149627` ; `symfony/security-http`
+  `CVE-2026-149632` (élevé), `CVE-2026-149629`, `CVE-2026-151728` et `CVE-2026-151739` ; `symfony/workflow`
+  `CVE-2026-151742`.
 
 ## 0.3.1-alpha - 2026-12-16
 

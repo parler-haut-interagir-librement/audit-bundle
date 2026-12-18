@@ -22,7 +22,7 @@ The bundle exposes the state of the chain for a viewer, holds rows and reads to 
 `phil/tenancy-bundle` is installed, and can give each site — each tenant — a chain of its own, anchored and verified
 on its own. It feeds dashboards with the facts of each row, identifiers only and never a payload, as JSON Lines, as
 OpenTelemetry log records or through an exporter of yours, at least once and from where the feed stopped. These are
-services without screens: `phil/audit-viewer` shows them in an EasyAdmin back office.
+services without screens: `phil/audit-viewer-bundle` shows them in an EasyAdmin back office.
 
 It is for Symfony applications that must show who did what to records holding personal information, and it pairs
 well with `phil/privacy-bundle`, which declares personal fields and assembles access and erasure answers. It is a
@@ -69,8 +69,8 @@ what the design decides, and leaves ports such as `CanonicalSerializer`, `Anchor
   Security component, the tenant from `phil/tenancy-bundle`, the dispatch to dashboards with Messenger, and the rows
   of a request in the Symfony profiler.
 - [Automatic sources](doc/sources.md) — changes of Doctrine entities (personal fields as salted commitments, ignored
-  fields), events of Security, the end of console commands, Messenger messages, and the `transaction_id` that links
-  the events of one request or message.
+  fields), events of Security, the end of console commands, Messenger messages, the `transaction_id` that links
+  the events of one request and of the messages it sent, and the impersonator under an account taken.
 - [Purging old segments](doc/purge.md) — segments older than a retention removed whole once anchored, the purge row
   of the service segment, how verification reads it, and the account that deletes.
 - [One chain per site](doc/sites.md) — site segments, what verification adds, what a tenant sees, and

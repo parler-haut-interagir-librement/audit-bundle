@@ -7,6 +7,11 @@ declare(strict_types=1);
  */
 return [
     'paths' => ['src', 'tests'],
+    'deptrac' => [
+        // The suggested packages: Symfony AI Mate in Integration, Doctrine ORM, phil/url and phil/tenancy-bundle where the
+        // bundle wires them, each only when installed.
+        'integrations' => ['Integration', 'Infrastructure/DependencyInjection', 'Infrastructure/Doctrine', 'Infrastructure/Export', 'Infrastructure/Tenancy'],
+    ],
     'infection' => [
         'mutators' => [
             // The answer of a segment is a pure function of the segment and the tenant: keeping it for the next rows only
@@ -32,12 +37,13 @@ return [
         ],
     ],
     'fuzz' => [
-        // The page cursor, the site segments and the purge rows on inputs nobody wrote, from the seeds of
-        // tests/Fuzz/corpus/<target>.
+        // The page cursor, the site segments, the purge rows and the transaction of a payload on inputs nobody wrote,
+        // from the seeds of tests/Fuzz/corpus/<target>.
         'targets' => [
             'cursor-token' => 'tests/Fuzz/cursor-token.php',
             'purge-row' => 'tests/Fuzz/purge-row.php',
             'site-segment' => 'tests/Fuzz/site-segment.php',
+            'transaction-payload' => 'tests/Fuzz/transaction-payload.php',
         ],
     ],
     'docs' => ['public' => true, 'words' => ['HMAC', 'notificateur']],

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=91185b6a735b5a9d06c0c68bd0b778b0553c70ce6019937831b65eed9cd65023 -->
+<!-- phil-dev source-sha256=cbf2902691cde6a952726c1ebdcf519b3b6879560386dd79e02f4d4b4a77b556 -->
 # phil/audit-bundle
 
 **Une piste d'audit en ajout seul qui révèle toute falsification et permet quand même d'effacer les renseignements
@@ -28,7 +28,7 @@ bundle expose l'état de la chaîne pour un afficheur, limite les lignes et les 
 ancrée et vérifiée séparément. Il alimente les tableaux de bord avec les faits de chaque ligne, des identifiants
 seulement et jamais une charge utile, en JSON Lines, en enregistrements de journal OpenTelemetry ou par un exportateur
 de votre cru, au moins une fois et à partir de là où l'alimentation s'est arrêtée. Ce sont des services sans écrans :
-`phil/audit-viewer` les montre dans une interface d'administration EasyAdmin.
+`phil/audit-viewer-bundle` les montre dans une interface d'administration EasyAdmin.
 
 Il s'adresse aux applications Symfony qui doivent montrer qui a fait quoi à des enregistrements contenant des
 renseignements personnels, et il se marie bien avec `phil/privacy-bundle`, qui déclare les champs personnels et
@@ -76,8 +76,9 @@ d'adaptateurs : il porte ce que la conception décide, et laisse des ports comme
   Security, le locataire de `phil/tenancy-bundle`, l'envoi aux tableaux de bord avec Messenger, et les lignes d'une
   requête dans le profileur de Symfony.
 - [Sources automatiques](doc/fr/sources.md) : les changements des entités Doctrine (champs personnels en engagements
-  salés, champs ignorés), les événements de Security, la fin des commandes console, les messages Messenger, et le
-  `transaction_id` qui relie les événements d'une requête ou d'un message.
+  salés, champs ignorés), les événements de Security, la fin des commandes console, les messages Messenger, le
+  `transaction_id` qui relie les événements d'une requête et des messages qu'elle a envoyés, et l'emprunteur sous un
+  compte emprunté.
 - [Purger les vieux segments](doc/fr/purge.md) : les segments plus vieux qu'une durée de conservation retirés en
   entier une fois ancrés, la ligne de purge du segment de service, comment la vérification la lit, et le compte qui
   supprime.

@@ -6,6 +6,46 @@ All notable changes to `phil/audit-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-18
+
+### Added
+
+- `phil:audit:verify --format=json` writes each segment with its state and its breaks, then the number of alarms and
+  of explained breaks and whether the trail holds; never the facts of a row. The exit code is unchanged.
+- A Symfony AI Mate extension, through `extra.ai-mate` of `composer.json`: the tool `phil-audit-verify` gives a coding
+  agent that report, run by the application's console. `symfony/ai-mate` is suggested, 1.0 beta or later. See
+  `doc/hash-chain.md`.
+- `AuditQuery::inTransaction()` reads every row of one unit of work. The transaction stays in the payload, so the row
+  hash does not change: MySQL and MariaDB derive a virtual column `transaction_id` from the payload, PostgreSQL a
+  stored one, each indexed; SQLite is read on the payload itself. A row names a transaction when its payload is a JSON
+  object whose `transaction_id` is an identifier of 1 to 64 characters (`Domain\Chain\Transaction`). A table created
+  before gets the column at the next schema difference; on PostgreSQL adding it rewrites the table.
+- With `transaction_id`, a message sent to a transport carries the unit of work that sent it in a `TransactionStamp`,
+  and the worker that handles it opens that unit again: the request and what its messages did share one
+  `transaction_id`. A stamp that is not an identifier opens a unit of its own.
+- Every event recorded under an account taken with Symfony's switch user carries `impersonator_identifier`, the
+  `AuditActor` identifier of the account that switched, through the new port `ImpersonatorResolver` and its adapter
+  `SecurityImpersonatorResolver`, registered with SecurityBundle.
+
+### Changed
+
+- Requires `phil/ddd` 0.1 and `phil/ddd-bundle` 0.5: the domain errors, identifiers and events of the bundle come
+  from `Phil\Ddd\…` (`DomainError`, `InvalidValue`…) instead of `Phil\DddBundle\Domain\…`, with no alias. An
+  application that catches them by their former names changes its `use`.
+- The development requirements accept `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Refuses `symfony/http-foundation`, `symfony/http-kernel`, `symfony/security-core`, `symfony/security-http` and
+  `symfony/workflow` before 8.2.2 when installed: the package runs them when the application has them, and the security
+  releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted. The
+  advisories fixed: `symfony/http-foundation` `CVE-2026-149603` (high), `CVE-2026-149628` (high), `CVE-2026-151726`
+  (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` and `CVE-2026-150267`;
+  `symfony/http-kernel` `CVE-2026-149617` (high), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` and `CVE-2026-151743`; `symfony/security-core`
+  `CVE-2026-149612`, `CVE-2026-151742` and `CVE-2026-149627`; `symfony/security-http` `CVE-2026-149632` (high),
+  `CVE-2026-149629`, `CVE-2026-151728` and `CVE-2026-151739`; `symfony/workflow` `CVE-2026-151742`.
+
 ## 0.3.1-alpha - 2026-12-16
 
 ### Changed
