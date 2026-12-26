@@ -6,6 +6,23 @@ All notable changes to `phil/audit-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.2-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- An anchor that cannot be read is said: `JsonLinesAnchorStore::anchors()` throws `UnreadableAnchors`, with the file
+  and the number of the line, for a damaged line, a file that cannot be read or a storage that is not mounted. A
+  damaged line was skipped and an unreadable file read as empty, so that a trail rewritten along with its anchor file
+  passed for sound. `phil:audit:verify` then fails, with the reason in `error` of its JSON, and `phil:audit:purge`
+  removes nothing. A file whose damaged lines were skipped until now fails the verification: restore it from its
+  storage.
+- Refuses `phil/tenancy-bundle` before 0.4.0-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+
 ## 0.4.1-alpha - 2026-12-22
 
 ### Changed

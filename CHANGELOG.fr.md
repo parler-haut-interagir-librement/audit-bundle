@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1b4b994ab296807110b25195c7378d856abc4fb5baba3a04a5ce4e74fa753443 -->
+<!-- phil-dev source-sha256=5d784bf8eb2a1a717409885eae0c9307f9f9a68842e88554c7d803d64c6cf95b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.2-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Une ancre illisible est signalée : `JsonLinesAnchorStore::anchors()` lève `UnreadableAnchors`, avec le fichier et le
+  numéro de la ligne, pour une ligne abîmée, un fichier qui ne peut pas être lu ou un stockage qui n'est pas monté.
+  Une ligne abîmée était sautée et un fichier illisible était lu comme vide : une piste réécrite avec son fichier
+  d'ancres passait pour bonne. `phil:audit:verify` échoue alors, avec la raison dans `error` de son JSON, et
+  `phil:audit:purge` ne supprime rien. Un fichier dont les lignes abîmées étaient sautées jusqu'ici fait échouer la
+  vérification : restaurez-le depuis son stockage.
+- Refuse `phil/tenancy-bundle` avant la 0.4.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.4.1-alpha - 2026-12-22
 
