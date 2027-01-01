@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=5bb262956c600c397608acc2e5995631d52d9c2310d27a12d386c02bb32046f5 -->
+<!-- phil-dev source-sha256=5165b2f552b266d45a37e6f5e2810822f3bc289fa5643adcfbda8b0086898987 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/audit-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2027-01-01
+
+**À la mise à niveau :** si l'application avait enregistré son propre exportateur ou effaceur sous le nom de module
+`audit`, retirez-le, ou réglez `phil_audit.privacy: false` : phil/privacy-bundle refuse deux modules du même nom. Relisez
+un premier export avant de le remettre.
+
+### Ajouté
+
+- Avec `phil/privacy-bundle` 0.6.4 ou plus récent, ce qu'une personne a fait et ce qui a touché son compte sont dans
+  l'export de ses données. Son effacement appelle votre `PersonalValueEraser`, nommé par
+  `sources.doctrine.personal_values_eraser` ; les lignes et l'identifiant du compte restent, et le rapport le dit. Voir
+  [La demande d'une personne](doc/fr/commitments-and-erasure.md#la-demande-dune-personne).
+
+### Modifié
+
+- N'exige plus que `phil/ddd`, et non `phil/ddd-bundle`, dont il ne se servait pas. Une application qui emploie
+  elle-même `phil/ddd-bundle` l'exige dans son propre `composer.json`.
+- Les dépendances de développement acceptent `phil/tenancy-bundle` 0.5, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4.
+
+### Corrigé
+
+- `OtlpLogExporter` lit la réponse du collecteur : les faits qu'il refuse en répondant `200` sont inscrits au journal
+  comme une erreur, avec leur nombre, leur segment et la raison donnée. Ils manquaient au tableau de bord sans que rien
+  ne le dise. Le bundle exige maintenant `psr/log` et `ext-mbstring`.
+- `DashboardFeed::feed()` partage sa limite entre les segments. Les premiers, quand ils la remplissaient toujours,
+  empêchaient les autres d'être envoyés.
 
 ## 0.4.3-alpha - 2026-12-29
 

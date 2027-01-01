@@ -6,6 +6,34 @@ All notable changes to `phil/audit-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2027-01-01
+
+**When upgrading:** if the application registered an exporter or an eraser of its own under the module name `audit`,
+remove it, or set `phil_audit.privacy: false`: phil/privacy-bundle refuses two modules of one name. Read a first export
+before handing it over.
+
+### Added
+
+- With `phil/privacy-bundle` 0.6.4 or later, what a person did, and what was done to their account, are in the export of
+  their data. Their erasure calls your `PersonalValueEraser`, named by `sources.doctrine.personal_values_eraser`; the
+  rows and the account's identifier stay, and the report says so. See [A person's
+  request](doc/commitments-and-erasure.md#a-persons-request).
+
+### Changed
+
+- Requires `phil/ddd` only, no longer `phil/ddd-bundle`, which it did not use. An application that uses
+  `phil/ddd-bundle` itself requires it in its own `composer.json`.
+- The development requirements accept `phil/tenancy-bundle` 0.5, the minor version its main branch opens, as well as
+  0.4.
+
+### Fixed
+
+- `OtlpLogExporter` reads the answer of the collector: the facts it rejects while answering `200` are logged as an
+  error, with their number, their segment and the reason given. They were lost to the dashboard without a word. The
+  bundle now requires `psr/log` and `ext-mbstring`.
+- `DashboardFeed::feed()` shares its limit between the segments. The first ones, when they always filled it, kept the
+  others from ever being sent.
+
 ## 0.4.3-alpha - 2026-12-29
 
 ### Changed
